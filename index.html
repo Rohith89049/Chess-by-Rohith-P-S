@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Chess.EXE — A futuristic chess game with AI opponent, 2-player mode, Bhagavad Gita difficulty levels, Chess Academy and full rules."/>
+  <meta name="author" content="Chess.EXE"/>
+  <meta property="og:title" content="Chess.EXE — Play the Future"/>
+  <meta property="og:description" content="Futuristic chess game with AI, 2P mode, kill animations, Chess Academy and more."/>
+  <meta property="og:type" content="website"/>
+  <title>CHESS.EXE — Play the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="scanlines"></div>
+
+<!-- ═══════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="goLanding()">CHESS<span>.EXE</span></div>
+  <ul class="nav-links">
+    <li><a onclick="goLanding();setTimeout(()=>document.getElementById('features').scrollIntoView({behavior:'smooth'}),80)">Features</a></li>
+    <li><a onclick="showPage('rulesPage')">Rules</a></li>
+    <li><a onclick="showPage('learnPage')">Learn</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="nav-cta" style="background:var(--gold);color:var(--black);" onclick="showPage('learnPage')">🎓 LEARN</button>
+    <button class="nav-cta" onclick="goGame()">▶ PLAY NOW</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════ -->
+<div id="landingPage" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-board" id="heroBg"></div>
+    <div class="hero-badge"><div class="dot"></div>SYSTEM ONLINE — v3.0.EXE<span style="display:inline-block;animation:blinktxt 1s step-end infinite;">_</span></div>
+    <h1 class="hero-title">
+      <span class="line1">MASTER</span>
+      <span class="line2" data-text="THE BOARD">THE BOARD</span>
+      <span class="line3">RULE ALL</span>
+    </h1>
+    <p class="hero-sub">The ancient game of kings — <em>reimagined for the future</em>.<br/>Challenge the AI or battle a friend. The board is live. The clock is ticking.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goGame()">▶ PLAY NOW</button>
+      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">EXPLORE ↓</button>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stat-bar reveal" id="statBar">
+    <div class="stat-item"><span class="stat-num" id="s1">0</span><span class="stat-label">Chess Pieces</span></div>
+    <div class="stat-item"><span class="stat-num" id="s2">0</span><span class="stat-label">Opening Moves</span></div>
+    <div class="stat-item"><span class="stat-num" id="s3">0</span><span class="stat-label">AI Difficulty Levels</span></div>
+    <div class="stat-item"><span class="stat-num" id="s4">0</span><span class="stat-label">Game Modes</span></div>
+  </div>
+
+  <!-- Features -->
+  <section class="lsection" id="features">
+    <div class="reveal">
+      <span class="section-tag">// CORE SYSTEMS</span>
+      <h2 class="section-title">Built with <span>precision.</span><br/>Engineered for <span style="color:var(--cyan)">dominance.</span></h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feat-card"><div class="feat-icon">SYS_01</div><h3 class="feat-title">Full Chess Engine</h3><p class="feat-desc">Complete rules — castling, en passant, pawn promotion, check, checkmate and stalemate. Every legal move, precisely calculated.</p></div>
+      <div class="feat-card"><div class="feat-icon">SYS_02</div><h3 class="feat-title">Adaptive AI Opponent</h3><p class="feat-desc">5 difficulty levels (Arjuna → Krishna) powered by Minimax with Alpha-Beta pruning. The AI adapts to punish every mistake.</p></div>
+      <div class="feat-card"><div class="feat-icon">SYS_03</div><h3 class="feat-title">2-Player Local Mode</h3><p class="feat-desc">Challenge a friend on the same screen. Full multiplayer with live turn indicators, move history and captured piece display.</p></div>
+      <div class="feat-card"><div class="feat-icon">SYS_04</div><h3 class="feat-title">Kill Animations</h3><p class="feat-desc">Every capture triggers a unique explosion animation — particles, shockwaves, spin-outs. Each piece type has its own style.</p></div>
+      <div class="feat-card"><div class="feat-icon">SYS_05</div><h3 class="feat-title">Chess Academy</h3><p class="feat-desc">8 interactive lessons with quizzes — from absolute beginner to tactical warrior. Earn your completion certificate.</p></div>
+      <div class="feat-card"><div class="feat-icon">SYS_06</div><h3 class="feat-title">Undo + Rules + Learn</h3><p class="feat-desc">Secret-code-locked Undo system, full Rules reference page, and a standalone Chess Academy — all built in.</p></div>
+    </div>
+  </section>
+
+  <!-- Board Showcase -->
+  <section class="board-showcase-section" id="modes">
+    <div class="reveal">
+      <span class="section-tag">// LIVE PREVIEW</span>
+      <h2 class="section-title">The <span>board</span><br/>never lies.</h2>
+      <p style="color:var(--muted);font-size:14px;font-weight:300;line-height:1.8;margin-top:16px;max-width:400px;">Crystal-clear piece colors so you always know which side is which. White shines bright. Black gleams with gold. No confusion — just pure chess.</p>
+      <div style="margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;">
+        <div><div style="font-family:'Orbitron',monospace;font-size:11px;color:var(--cyan);letter-spacing:2px;margin-bottom:6px;">AI MODE</div><div style="font-size:13px;color:var(--muted);font-weight:300;">You (White) vs the machine</div></div>
+        <div><div style="font-family:'Orbitron',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:6px;">2P MODE</div><div style="font-size:13px;color:var(--muted);font-weight:300;">Local multiplayer on one screen</div></div>
+      </div>
+      <button class="btn-primary" style="margin-top:36px;" onclick="goGame()">▶ OPEN GAME</button>
+    </div>
+    <div class="reveal"><div class="showcase-board" id="showcaseBoard"></div></div>
+  </section>
+
+  <!-- How to Play -->
+  <section class="steps-section" id="howtoplay">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="section-tag">// INITIATION PROTOCOL</span>
+      <h2 class="section-title">How to <span>deploy</span></h2>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card"><div class="step-num">01</div><h3 class="step-title">Click Play Now</h3><p class="step-desc">Hit <strong style="color:var(--cyan)">PLAY NOW</strong> — the game loads instantly. No downloads or installs.</p></div>
+      <div class="step-card"><div class="step-num">02</div><h3 class="step-title">Choose Your Mode</h3><p class="step-desc">Select <strong style="color:var(--cyan)">vs Computer</strong> to face the AI, or <strong style="color:var(--gold)">2 Players</strong> for a friend match.</p></div>
+      <div class="step-card"><div class="step-num">03</div><h3 class="step-title">Click &amp; Move</h3><p class="step-desc">Click any piece — legal moves highlight instantly. Click a target square to move. Capture rings show enemy targets.</p></div>
+      <div class="step-card"><div class="step-num">04</div><h3 class="step-title">Unlock Undo</h3><p class="step-desc">Enter the secret code to unlock <strong style="color:var(--gold)">UNDO</strong> power. The 🔒 button holds the secret.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-line"></div>
+    <div class="reveal">
+      <h2 class="section-title">Ready to play?<br/><span style="color:var(--cyan)">The AI is waiting.</span></h2>
+      <p class="cta-sub">One file. Zero excuses. Pure chess.</p>
+      <button class="btn-primary" onclick="goGame()">▶ LAUNCH CHESS.EXE</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">CHESS<span>.EXE</span></div>
+    <div class="footer-copy">© 2025 — CHESS.EXE // ALL MOVES RESERVED</div>
+    <div class="footer-links">
+      <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a>
+      <a onclick="showPage('rulesPage')">Rules</a>
+      <a onclick="showPage('learnPage')">Learn</a>
+      <a onclick="goGame()">Play Now</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     RULES PAGE
+═══════════════════════════════════ -->
+<div id="rulesPage" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <div class="back-link" onclick="goLanding()">← BACK TO HOME</div>
+      <h1 style="color:var(--cyan);">📖 CHESS RULES <span style="color:var(--gold);">&amp; REGULATIONS</span></h1>
+      <p>The complete official rulebook — everything you need to play chess correctly from your very first move to checkmate.</p>
+    </div>
+    <div class="rules-tab-bar">
+      <button class="active" onclick="switchRulesTab('basics',this)">⚔ BASICS</button>
+      <button onclick="switchRulesTab('pieces',this)">♟ PIECES</button>
+      <button onclick="switchRulesTab('special',this)">🏰 SPECIAL MOVES</button>
+      <button onclick="switchRulesTab('winning',this)">🏆 WIN CONDITIONS</button>
+      <button onclick="switchRulesTab('draws',this)">🤝 DRAWS</button>
+      <button onclick="switchRulesTab('notation',this)">📝 NOTATION</button>
+    </div>
+
+    <div id="rc-basics" class="rules-content active">
+      <div class="r-section"><h3>THE OBJECTIVE</h3><p>Chess is a two-player strategy board game. Your goal is to <strong>checkmate</strong> your opponent's King — place it under attack with no possible escape.</p><p>Each player starts with <strong>16 pieces</strong>: 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, and 8 Pawns. <strong>White always moves first.</strong></p><div class="r-tip"><strong>REMEMBER:</strong> The King is never actually captured — the game ends the moment checkmate is declared.</div></div>
+      <div class="r-section"><h3>THE BOARD</h3><p>The chessboard is an <strong>8×8 grid</strong> of 64 alternating squares. Files (columns) are labelled <strong>a–h</strong>. Ranks (rows) are numbered <strong>1–8</strong> from White's side.</p><ul><li>White pieces start on <strong>ranks 1 &amp; 2</strong></li><li>Black pieces start on <strong>ranks 7 &amp; 8</strong></li><li>Always orient the board with a <strong>light square in the bottom-right</strong> corner</li><li>"<strong>Queen on her own color</strong>" — White Queen on light, Black Queen on dark</li></ul></div>
+      <div class="r-section"><h3>TURN STRUCTURE</h3><ul><li><strong>White always moves first</strong> — players then alternate turns</li><li>On each turn, you must move <strong>exactly one piece</strong> to a legal square</li><li>You <strong>cannot skip</strong> your turn or pass</li><li>You <strong>cannot move into check</strong> — your King must never be left under attack</li><li>If you are <strong>in check</strong>, you must resolve it on that turn</li></ul></div>
+      <div class="r-section"><h3>CAPTURING</h3><p>Move your piece onto a square occupied by an enemy piece to capture it. The captured piece is removed permanently. You <strong>cannot capture your own pieces</strong>.</p><div class="r-warn"><strong>IMPORTANT:</strong> Leaving your own King in check is illegal. If all your legal moves result in check, that is stalemate — a draw.</div></div>
+    </div>
+
+    <div id="rc-pieces" class="rules-content">
+      <div class="r-section"><h3>ALL 6 PIECES — MOVEMENTS &amp; VALUES</h3>
+        <div class="piece-grid">
+          <div class="piece-card"><div><div class="pc-sym pw">♔</div><div class="pc-sym pb">♚</div></div><div><div class="pc-name">KING</div><div class="pc-val">∞ — INFINITE VALUE</div><div class="pc-desc">Moves <strong>one square</strong> in any direction. Cannot move into check. Can castle with a Rook.</div></div></div>
+          <div class="piece-card"><div><div class="pc-sym pw">♕</div><div class="pc-sym pb">♛</div></div><div><div class="pc-name">QUEEN</div><div class="pc-val">≈ 9 POINTS</div><div class="pc-desc">Moves <strong>any number of squares</strong> in any direction. The most powerful piece.</div></div></div>
+          <div class="piece-card"><div><div class="pc-sym pw">♖</div><div class="pc-sym pb">♜</div></div><div><div class="pc-name">ROOK</div><div class="pc-val">≈ 5 POINTS</div><div class="pc-desc">Moves <strong>any number of squares</strong> horizontally or vertically. Used in castling.</div></div></div>
+          <div class="piece-card"><div><div class="pc-sym pw">♗</div><div class="pc-sym pb">♝</div></div><div><div class="pc-name">BISHOP</div><div class="pc-val">≈ 3 POINTS</div><div class="pc-desc">Moves <strong>any number of squares diagonally</strong>. Each Bishop stays on its color.</div></div></div>
+          <div class="piece-card"><div><div class="pc-sym pw">♘</div><div class="pc-sym pb">♞</div></div><div><div class="pc-name">KNIGHT</div><div class="pc-val">≈ 3 POINTS</div><div class="pc-desc">Moves in an <strong>L-shape</strong>: 2+1 squares. <strong>Only piece that jumps over</strong> others.</div></div></div>
+          <div class="piece-card"><div><div class="pc-sym pw">♙</div><div class="pc-sym pb">♟</div></div><div><div class="pc-name">PAWN</div><div class="pc-val">≈ 1 POINT</div><div class="pc-desc">Moves <strong>forward one square</strong> (two from start). Captures <strong>diagonally</strong>. Promotes on back rank.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rc-special" class="rules-content">
+      <div class="r-section"><h3>THE 3 SPECIAL MOVES OF CHESS</h3>
+        <div class="special-move-grid">
+          <div class="sm-card"><h4>🏰 CASTLING (O-O / O-O-O)</h4><p>The King moves <strong>two squares</strong> toward a Rook; the Rook jumps to the other side. Both move in one turn.</p><p><strong>Requirements:</strong> Neither piece has moved, no pieces between them, King is not in check, King does not pass through or land on an attacked square.</p></div>
+          <div class="sm-card"><h4>🥷 EN PASSANT</h4><p>When an enemy Pawn advances <strong>two squares</strong> and lands beside your Pawn, you may capture it diagonally as if it had moved only one square.</p><p><strong>Must be taken immediately</strong> — the right expires after one turn.</p></div>
+          <div class="sm-card"><h4>👑 PAWN PROMOTION</h4><p>When a Pawn reaches the <strong>opposite back rank</strong>, it must be replaced by any piece: <strong>Queen, Rook, Bishop, or Knight.</strong></p><p>Almost always promote to a <strong>Queen</strong> for maximum power.</p></div>
+        </div>
+        <div class="r-warn"><strong>ALL THREE</strong> special moves are fully implemented in this game and highlight automatically when available.</div>
+      </div>
+    </div>
+
+    <div id="rc-winning" class="rules-content">
+      <div class="r-section"><h3>CHECK, CHECKMATE &amp; HOW TO WIN</h3>
+        <div class="end-grid">
+          <div class="end-card"><div class="ei">⚠️</div><h4>CHECK</h4><p>Your King is under direct attack. You must resolve it — move the King, block, or capture the attacker.</p></div>
+          <div class="end-card"><div class="ei">♔</div><h4>CHECKMATE</h4><p>Your King is in check with <strong>no legal escape</strong>. The game ends — attacking player wins.</p></div>
+          <div class="end-card"><div class="ei">🏆</div><h4>RESIGNATION</h4><p>A player may concede defeat at any time. Common when checkmate is inevitable.</p></div>
+        </div>
+        <div class="r-tip"><strong>THREE WAYS TO ESCAPE CHECK:</strong> (1) Move the King, (2) Block the attack, (3) Capture the attacker. If none work — checkmate.</div>
+      </div>
+    </div>
+
+    <div id="rc-draws" class="rules-content">
+      <div class="r-section"><h3>ALL DRAW CONDITIONS</h3>
+        <div class="special-move-grid">
+          <div class="sm-card"><h4>🤝 STALEMATE</h4><p>You have <strong>no legal moves</strong> and your King is <strong>not</strong> in check. Immediate draw — even if you are losing badly. A key escape tactic.</p></div>
+          <div class="sm-card"><h4>🔄 THREEFOLD REPETITION</h4><p>The <strong>same board position</strong> occurs three times. Either player can claim a draw.</p></div>
+          <div class="sm-card"><h4>⏱ 50-MOVE RULE</h4><p><strong>50 consecutive moves</strong> with no Pawn move and no capture. Either player may claim a draw.</p></div>
+          <div class="sm-card"><h4>♟ INSUFFICIENT MATERIAL</h4><p>Neither player has enough pieces to checkmate. E.g. King vs King, King+Bishop vs King.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rc-notation" class="rules-content">
+      <div class="r-section"><h3>ALGEBRAIC NOTATION (SAN)</h3>
+        <p>Every move in this game is recorded in <strong>Standard Algebraic Notation</strong> — the universal language of chess.</p>
+        <div class="nota-grid">
+          <div class="nc">e4</div><div class="nd">Pawn moves to e4</div>
+          <div class="nc">Nf3</div><div class="nd">Knight moves to f3</div>
+          <div class="nc">Bxe5</div><div class="nd">Bishop captures on e5</div>
+          <div class="nc">O-O</div><div class="nd">Kingside castling</div>
+          <div class="nc">O-O-O</div><div class="nd">Queenside castling</div>
+          <div class="nc">e8=Q</div><div class="nd">Pawn promotes to Queen on e8</div>
+          <div class="nc">Rd1+</div><div class="nd">Rook to d1, giving check (+)</div>
+          <div class="nc">Qh7#</div><div class="nd">Queen to h7, checkmate (#)</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px;">
+      <button class="lesson-btn primary" onclick="showPage('learnPage')">🎓 START LEARNING →</button>
+      <button class="lesson-btn secondary" onclick="goGame()" style="margin-left:12px;">▶ PLAY NOW</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     LEARN PAGE
+═══════════════════════════════════ -->
+<div id="learnPage" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <div class="back-link" onclick="goLanding()">← BACK TO HOME</div>
+      <h1>🎓 CHESS <span style="color:var(--gold);">ACADEMY</span></h1>
+      <p>Master chess from scratch — 8 structured lessons from absolute beginner to tactical warrior. Complete each lesson and earn your badge.</p>
+    </div>
+    <div class="learn-layout">
+      <div class="learn-sidebar">
+        <h3>// LESSON MODULES</h3>
+        <div id="lessonNav">
+          <div class="lesson-nav-item active" onclick="goLesson(0)"><span class="lni-num">01</span><span class="lni-title">WHAT IS CHESS?</span><span class="lni-check" id="lc0"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(1)"><span class="lni-num">02</span><span class="lni-title">THE BOARD</span><span class="lni-check" id="lc1"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(2)"><span class="lni-num">03</span><span class="lni-title">HOW PIECES MOVE</span><span class="lni-check" id="lc2"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(3)"><span class="lni-num">04</span><span class="lni-title">CHECK &amp; CHECKMATE</span><span class="lni-check" id="lc3"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(4)"><span class="lni-num">05</span><span class="lni-title">SPECIAL MOVES</span><span class="lni-check" id="lc4"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(5)"><span class="lni-num">06</span><span class="lni-title">OPENING STRATEGY</span><span class="lni-check" id="lc5"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(6)"><span class="lni-num">07</span><span class="lni-title">TACTICS &amp; PATTERNS</span><span class="lni-check" id="lc6"></span></div>
+          <div class="lesson-nav-item" onclick="goLesson(7)"><span class="lni-num">08</span><span class="lni-title">ENDGAME BASICS</span><span class="lni-check" id="lc7"></span></div>
+        </div>
+        <div class="learn-progress">
+          <div class="lp-label">PROGRESS: <span id="progressLabel">0 / 8</span></div>
+          <div class="lp-bar-bg"><div class="lp-bar" id="progressBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="lessonContent">
+        <!-- Lesson 0 --><div class="lesson-panel active" id="lesson-0"><div class="lesson-header"><div class="lesson-num">// LESSON 01 OF 08</div><h2>What Is Chess?</h2><p class="lesson-sub">Understand the game, its history, and why millions play it.</p></div><div class="lesson-body"><p>Chess is one of the oldest strategy games in the world, originating in India around the 6th century as <strong>Chaturanga</strong>. It spread through Persia, the Arab world, and Europe into the game we know today.</p><h4>THE BASICS</h4><ul><li>Two players — <strong>White</strong> and <strong>Black</strong> — face each other</li><li>Each player commands an army of <strong>16 pieces</strong></li><li>The goal: <strong>checkmate</strong> the opponent's King (trap it with no escape)</li><li>White always moves <strong>first</strong></li></ul><h4>WHY LEARN CHESS?</h4><ul><li>🧠 Improves <strong>critical thinking</strong> and problem solving</li><li>🎯 Develops <strong>concentration</strong> and patience</li><li>♟ Teaches <strong>planning ahead</strong> — seeing consequences of actions</li></ul></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">Which player always moves first in chess?</p><div class="quiz-options" id="q0"><button class="quiz-opt" onclick="answerQuiz(0,0,false)">A) Black</button><button class="quiz-opt" onclick="answerQuiz(0,1,true)">B) White</button><button class="quiz-opt" onclick="answerQuiz(0,2,false)">C) Whoever is older</button><button class="quiz-opt" onclick="answerQuiz(0,3,false)">D) Random each game</button></div><div class="quiz-result" id="qr0"></div></div><div class="lesson-nav-btns"><button class="lesson-btn primary" onclick="completeAndNext(0)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 1 --><div class="lesson-panel" id="lesson-1"><div class="lesson-header"><div class="lesson-num">// LESSON 02 OF 08</div><h2>The Chessboard</h2><p class="lesson-sub">Learn to read coordinates and set up the board correctly.</p></div><div class="lesson-body"><p>The chessboard is an <strong>8×8 grid</strong> of 64 alternating squares.</p><h4>COORDINATES</h4><ul><li><strong>Files</strong> (columns) are labelled <strong>a through h</strong> — left to right from White's side</li><li><strong>Ranks</strong> (rows) are numbered <strong>1 through 8</strong> — bottom to top from White's side</li><li>Each square has a unique name: <strong>a1, e4, h8</strong> etc.</li></ul><h4>SETUP RULES</h4><ul><li>Light square in the <strong>bottom-right</strong> corner</li><li>"<strong>Queen on her own color</strong>" — White Queen on light square (d1), Black Queen on dark square (d8)</li></ul><div class="lesson-visual"><div class="lv-board" id="boardLesson1"></div><div class="lv-caption">Center squares e4, d4, e5, d5 highlighted — the heart of the board</div></div></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">What is in the bottom-right corner when set up correctly?</p><div class="quiz-options" id="q1"><button class="quiz-opt" onclick="answerQuiz(1,0,false)">A) A dark square</button><button class="quiz-opt" onclick="answerQuiz(1,1,true)">B) A light square</button><button class="quiz-opt" onclick="answerQuiz(1,2,false)">C) The King</button><button class="quiz-opt" onclick="answerQuiz(1,3,false)">D) A Pawn</button></div><div class="quiz-result" id="qr1"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(0)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(1)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 2 --><div class="lesson-panel" id="lesson-2"><div class="lesson-header"><div class="lesson-num">// LESSON 03 OF 08</div><h2>How Pieces Move</h2><p class="lesson-sub">Master the movement of all six types of chess pieces.</p></div><div class="lesson-body"><ul><li><strong>♔ King</strong> — One square in any direction.</li><li><strong>♕ Queen</strong> — Any number of squares in any direction. Most powerful.</li><li><strong>♖ Rook</strong> — Any number of squares horizontally or vertically.</li><li><strong>♗ Bishop</strong> — Any number of squares diagonally. Stays on one color.</li><li><strong>♘ Knight</strong> — L-shape: 2+1 squares. <strong>Only piece that jumps over others.</strong></li><li><strong>♙ Pawn</strong> — Forward one square (two on first move). Captures diagonally.</li></ul><div class="lesson-visual"><div style="font-size:40px;letter-spacing:6px;">♔♕♖♗♘♙</div></div></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">Which piece is the ONLY one that can jump over other pieces?</p><div class="quiz-options" id="q2"><button class="quiz-opt" onclick="answerQuiz(2,0,false)">A) Bishop</button><button class="quiz-opt" onclick="answerQuiz(2,1,false)">B) Queen</button><button class="quiz-opt" onclick="answerQuiz(2,2,true)">C) Knight</button><button class="quiz-opt" onclick="answerQuiz(2,3,false)">D) Rook</button></div><div class="quiz-result" id="qr2"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(1)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(2)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 3 --><div class="lesson-panel" id="lesson-3"><div class="lesson-header"><div class="lesson-num">// LESSON 04 OF 08</div><h2>Check &amp; Checkmate</h2><p class="lesson-sub">Learn the most critical concepts — and how to win.</p></div><div class="lesson-body"><h4>CHECK</h4><p>Your King is in <strong>check</strong> when under attack. Escape by: moving the King, blocking, or capturing the attacker.</p><h4>CHECKMATE</h4><p>Checkmate occurs when your King is in check with <strong>no legal way to escape</strong>. Game over.</p><h4>STALEMATE</h4><p><strong>Stalemate</strong>: your turn, King NOT in check, but <strong>no legal moves</strong>. This is a <strong>draw</strong>.</p></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">Your King is NOT in check but has no legal moves. What happens?</p><div class="quiz-options" id="q3"><button class="quiz-opt" onclick="answerQuiz(3,0,false)">A) You lose</button><button class="quiz-opt" onclick="answerQuiz(3,1,false)">B) You skip your turn</button><button class="quiz-opt" onclick="answerQuiz(3,2,true)">C) Draw — Stalemate</button><button class="quiz-opt" onclick="answerQuiz(3,3,false)">D) Opponent wins by points</button></div><div class="quiz-result" id="qr3"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(2)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(3)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 4 --><div class="lesson-panel" id="lesson-4"><div class="lesson-header"><div class="lesson-num">// LESSON 05 OF 08</div><h2>Special Moves</h2><p class="lesson-sub">Castling, En Passant, and Pawn Promotion.</p></div><div class="lesson-body"><h4>🏰 CASTLING</h4><p>King moves <strong>two squares</strong> toward a Rook; Rook jumps to opposite side. Neither must have moved, no pieces between, King not in or passing through check.</p><h4>🥷 EN PASSANT</h4><p>When enemy Pawn advances two squares beside your Pawn, you can capture it as if it moved one square. <strong>Must be done immediately.</strong></p><h4>👑 PAWN PROMOTION</h4><p>Pawn reaches back rank → must promote to Queen, Rook, Bishop, or Knight. <strong>Almost always choose Queen.</strong></p></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">When can you NOT castle?</p><div class="quiz-options" id="q4"><button class="quiz-opt" onclick="answerQuiz(4,0,true)">A) When your King is in check</button><button class="quiz-opt" onclick="answerQuiz(4,1,false)">B) When you have more pawns</button><button class="quiz-opt" onclick="answerQuiz(4,2,false)">C) On your first move</button><button class="quiz-opt" onclick="answerQuiz(4,3,false)">D) When you are winning</button></div><div class="quiz-result" id="qr4"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(3)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(4)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 5 --><div class="lesson-panel" id="lesson-5"><div class="lesson-header"><div class="lesson-num">// LESSON 06 OF 08</div><h2>Opening Strategy</h2><p class="lesson-sub">The first 10 moves set the tone — the golden principles.</p></div><div class="lesson-body"><h4>THE 4 GOLDEN OPENING PRINCIPLES</h4><ul><li><strong>1. Control the center</strong> — e4/d4 (White) or e5/d5 (Black)</li><li><strong>2. Develop your pieces</strong> — Get Knights and Bishops off the back rank quickly</li><li><strong>3. Castle early</strong> — Tuck your King safely away</li><li><strong>4. Connect your Rooks</strong> — Clear the back rank</li></ul><h4>MISTAKES TO AVOID</h4><ul><li>❌ Queen out too early — gets chased, loses tempo</li><li>❌ Too many Pawn moves before development</li><li>❌ Ignoring opponent's threats</li></ul></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">What is the primary goal of the opening?</p><div class="quiz-options" id="q5"><button class="quiz-opt" onclick="answerQuiz(5,0,false)">A) Capture as many pawns as possible</button><button class="quiz-opt" onclick="answerQuiz(5,1,true)">B) Control center and develop pieces</button><button class="quiz-opt" onclick="answerQuiz(5,2,false)">C) Attack the King immediately</button><button class="quiz-opt" onclick="answerQuiz(5,3,false)">D) Trade pieces to simplify</button></div><div class="quiz-result" id="qr5"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(4)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(5)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 6 --><div class="lesson-panel" id="lesson-6"><div class="lesson-header"><div class="lesson-num">// LESSON 07 OF 08</div><h2>Tactics &amp; Patterns</h2><p class="lesson-sub">The weapons of chess — attack and defend with precision.</p></div><div class="lesson-body"><h4>THE 5 ESSENTIAL TACTICS</h4><ul><li><strong>⚔ Fork</strong> — One piece attacks <strong>two enemies simultaneously</strong>. Knights are deadly forkers.</li><li><strong>📌 Pin</strong> — Piece can't move without exposing a more valuable piece behind it.</li><li><strong>🏹 Skewer</strong> — Attack a valuable piece; when it moves, capture the piece behind it.</li><li><strong>💥 Discovered Attack</strong> — Moving one piece reveals an attack by another behind it.</li><li><strong>🔁 Zwischenzug</strong> — An unexpected in-between move that changes exchange dynamics.</li></ul></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">A Knight attacks two enemy pieces at once. This is called a:</p><div class="quiz-options" id="q6"><button class="quiz-opt" onclick="answerQuiz(6,0,false)">A) Pin</button><button class="quiz-opt" onclick="answerQuiz(6,1,true)">B) Fork</button><button class="quiz-opt" onclick="answerQuiz(6,2,false)">C) Skewer</button><button class="quiz-opt" onclick="answerQuiz(6,3,false)">D) Discovered Attack</button></div><div class="quiz-result" id="qr6"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(5)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(6)">NEXT LESSON →</button></div></div>
+        <!-- Lesson 7 --><div class="lesson-panel" id="lesson-7"><div class="lesson-header"><div class="lesson-num">// LESSON 08 OF 08</div><h2>Endgame Basics</h2><p class="lesson-sub">When most pieces are gone — where games are won and lost.</p></div><div class="lesson-body"><h4>KEY ENDGAME PRINCIPLES</h4><ul><li><strong>Activate your King</strong> — Becomes a powerful fighting piece in the endgame</li><li><strong>Push passed pawns</strong> — A Pawn with no blockers is a future Queen</li><li><strong>Rook behind passed pawns</strong> — Maximum control behind your pawn or the enemy's</li><li><strong>Opposition</strong> — Kings facing each other: the player NOT to move wins the standoff</li><li><strong>Zugzwang</strong> — Any move worsens your position. Common in King+Pawn endgames.</li></ul></div><div class="lesson-quiz"><h4>🎯 QUICK CHECK</h4><p style="font-size:13px;color:var(--muted);">In the endgame, what should you do with your King?</p><div class="quiz-options" id="q7"><button class="quiz-opt" onclick="answerQuiz(7,0,false)">A) Keep it hidden behind pawns</button><button class="quiz-opt" onclick="answerQuiz(7,1,false)">B) Move it to a corner</button><button class="quiz-opt" onclick="answerQuiz(7,2,true)">C) Activate it — move toward the center</button><button class="quiz-opt" onclick="answerQuiz(7,3,false)">D) Never move the King</button></div><div class="quiz-result" id="qr7"></div></div><div class="lesson-nav-btns"><button class="lesson-btn secondary" onclick="goLesson(6)">← PREVIOUS</button><button class="lesson-btn primary" onclick="completeAndNext(7)">COMPLETE ACADEMY ✓</button></div></div>
+        <!-- Completion --><div class="lesson-panel" id="lesson-complete"><div class="cert-section"><div style="font-size:64px;margin-bottom:16px;">🏆</div><h2>ACADEMY COMPLETE!</h2><p>You have completed all 8 lessons of the Chess.EXE Academy. You are now ready to step onto the battlefield.</p><div class="lesson-badge" style="margin:16px auto;display:inline-flex;">🎓 CERTIFIED CHESS PLAYER</div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;"><button class="lesson-btn primary" onclick="goGame()">▶ PLAY NOW</button><button class="lesson-btn secondary" onclick="showPage('rulesPage')">📖 READ RULES</button><button class="lesson-btn secondary" onclick="goLesson(0)">↺ RESTART</button></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     GAME PAGE
+═══════════════════════════════════ -->
+<div id="gamePage" class="page">
+  <div class="game-wrap">
+    <div class="game-top-bar">
+      <button class="gbtn" onclick="goLanding()">← BACK</button>
+      <h2>CHESS<span style="color:var(--gold)">.EXE</span></h2>
+      <button class="gbtn" onclick="showPage('rulesPage')" title="Chess Rules">📖 RULES</button>
+      <button class="gbtn" onclick="showPage('learnPage')" title="Chess Academy">🎓 LEARN</button>
+      <button class="gbtn locked" id="undoBtn" onclick="handleUndo()" title="🔒 Locked — enter code to unlock">🔒 UNDO</button>
+      <button class="gbtn" id="newGameBtn" style="display:none" onclick="resetToModeSelect()">NEW GAME</button>
+    </div>
+    <div class="game-status-bar" id="gameStatusBar"></div>
+
+    <!-- Mode Select -->
+    <div id="gameModeUI">
+      <div class="gmode-outer" style="max-width:620px;">
+        <h2>SELECT MODE</h2>
+        <p>Choose how you want to play</p>
+        <div class="gmode-cards-grid">
+          <div class="gmode-card sel" id="gcard-ai" onclick="pickGMode('ai')"><div class="gicon">🤖</div><h3>vs Computer</h3><p>Challenge the AI</p></div>
+          <div class="gmode-card" id="gcard-2p" onclick="pickGMode('2p')"><div class="gicon">👥</div><h3>2 Players</h3><p>Local multiplayer</p></div>
+        </div>
+        <div id="gdiffRow">
+          <span class="diff-section-label">// SELECT YOUR PATH — INSPIRED BY BHAGAVAD GITA</span>
+          <div class="gita-diff-grid">
+            <div class="gita-card sel-1" id="dlvl-1" onclick="pickDiff(1)"><div class="diff-badge diff-badge-1">LVL 1</div><span class="gita-emoji">🏹</span><div class="gita-name">ARJUNA</div><span class="gita-sanskrit">अर्जुन</span><div class="gita-stars" style="color:#4ade80;">★☆☆☆☆</div><div class="gita-verse">"The seeker begins the journey, bow in hand, heart open."</div></div>
+            <div class="gita-card" id="dlvl-2" onclick="pickDiff(2)"><div class="diff-badge diff-badge-2">LVL 2</div><span class="gita-emoji">⚖️</span><div class="gita-name">DHARMA</div><span class="gita-sanskrit">धर्म</span><div class="gita-stars" style="color:#60a5fa;">★★☆☆☆</div><div class="gita-verse">"Act rightly, without attachment to reward or retreat."</div></div>
+            <div class="gita-card" id="dlvl-3" onclick="pickDiff(3)"><div class="diff-badge diff-badge-3">LVL 3</div><span class="gita-emoji">🔥</span><div class="gita-name">KARMA</div><span class="gita-sanskrit">कर्म</span><div class="gita-stars" style="color:#fbbf24;">★★★☆☆</div><div class="gita-verse">"Every action sows a seed. Each move shapes your fate."</div></div>
+            <div class="gita-card" id="dlvl-4" onclick="pickDiff(4)"><div class="diff-badge diff-badge-4">LVL 4</div><span class="gita-emoji">🌌</span><div class="gita-name">BRAHMA</div><span class="gita-sanskrit">ब्रह्म</span><div class="gita-stars" style="color:#f97316;">★★★★☆</div><div class="gita-verse">"Beyond victory and defeat — the eternal mind calculates all."</div></div>
+            <div class="gita-card" id="dlvl-5" onclick="pickDiff(5)"><div class="diff-badge diff-badge-5">LVL 5</div><span class="gita-emoji">🪈</span><div class="gita-name">KRISHNA</div><span class="gita-sanskrit">कृष्ण</span><div class="gita-stars" style="color:#e879f9;">★★★★★</div><div class="gita-verse">"I am time, the destroyer of worlds. Now come, let us play."</div></div>
+          </div>
+          <div id="diffInfoBar" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;text-align:center;margin-bottom:16px;min-height:14px;"></div>
+        </div>
+        <button class="gstart-btn" onclick="startChess()">▶ INITIALISE GAME</button>
+      </div>
+    </div>
+
+    <!-- Board UI -->
+    <div id="gameBoardUI" style="display:none">
+      <div class="board-layout">
+        <div class="chess-board-wrap">
+          <div class="cap-row" id="capRowTop"></div>
+          <div class="board-outer-flex">
+            <div class="rank-col" id="rankCol"></div>
+            <div><div class="chess-grid" id="chessGrid"></div></div>
+          </div>
+          <div class="file-row" id="fileRow"></div>
+          <div class="cap-row" id="capRowBot"></div>
+        </div>
+        <div class="game-sidebar">
+          <div class="player-box" id="pboxB"><div class="pcolor-dot black-dot"></div><div><div class="pname-txt" id="pnameB">BLACK</div><div class="pcaps-txt" id="pcapsB"></div></div></div>
+          <div class="player-box active-player" id="pboxW"><div class="pcolor-dot white-dot"></div><div><div class="pname-txt" id="pnameW">WHITE</div><div class="pcaps-txt" id="pcapsW"></div></div></div>
+          <div class="thinking-txt" id="thinkingTxt" style="display:none">AI PROCESSING...</div>
+          <div class="hist-panel"><div class="hist-panel-title">// MOVE LOG</div><div class="hist-inner" id="moveLog"></div></div>
+          <button class="play-again-btn" id="playAgainBtn" style="display:none" onclick="resetToModeSelect()">↺ PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/chess.js"></script>
+</body>
+</html>
